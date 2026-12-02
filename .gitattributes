@@ -1,2 +1,14 @@
-/mvnw text eol=lf
-*.cmd text eol=crlf
+# Normalizar todo el texto a LF en el repositorio
+* text=auto eol=lf
+
+# Scripts
+/mvnw   text eol=lf
+*.sh    text eol=lf
+*.cmd   text eol=crlf
+*.bat   text eol=crlf
+
+# Binarios
+*.jar   binary
+*.png   binary
+*.jpg   binary
+*.ico   binary

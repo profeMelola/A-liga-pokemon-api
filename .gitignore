@@ -31,3 +31,18 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Sistema operativo ###
+Thumbs.db
+desktop.ini
+.DS_Store
+*~
+
+### Logs y BD local ###
+*.log
+*.mv.db
+*.trace.db
+
+### Secretos / entorno ###
+.env
+http-client.private.env.json
