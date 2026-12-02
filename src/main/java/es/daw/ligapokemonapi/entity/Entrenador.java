@@ -25,7 +25,22 @@ public class Entrenador {
     @Column(nullable = false, length = 50)
     private String ciudad;
 
-    @OneToMany(mappedBy = "entrenador")
+    @OneToMany(fetch = FetchType.LAZY, mappedBy = "entrenador")
     @Builder.Default
     private List<Pokemon> pokemon = new ArrayList<>();
+
+    // ------------- MÉTODO HELPER -----------
+    // BIDIRECCIONALIDAD.
+    // EL ENTRENADOR CONOCE AL POKEMON QUE ENTRENA
+    // EL POKEMON SABE QUE ENTRENADOR LE ENTRENA
+    public void addPokemon(Pokemon pokemon) {
+        pokemon.setEntrenador(this);    // lado propietario: esto es lo que se guarda
+        this.pokemon.add(pokemon);      // lado inverso: para que Java esté sincronizado
+    }
+
+    public void removePokemon(Pokemon pokemon) {
+        this.pokemon.remove(pokemon);
+        pokemon.setEntrenador(null);
+    }
+
 }
