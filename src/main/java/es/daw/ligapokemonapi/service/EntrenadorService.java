@@ -31,7 +31,12 @@ public class EntrenadorService {
         // ----------- TRASTEANDO CON OPTIONAL -------------------
 //        Optional<Entrenador> entrenadorOpt = entrenadorRepository.findById(id);
 //        Entrenador entrenador = entrenadorOpt.get();
+//
+//        Optional<String> entrenadorString = entrenadorOpt.map(Entrenador::toString);
 //        String cadena = entrenadorOpt.map(Entrenador::toString).get();
+//
+//        String nombreEntrenador = entrenadorOpt.map(Entrenador::getNombre).get();
+//
 //        if (entrenadorOpt.isPresent()) {
 //
 //        }
