@@ -45,7 +45,11 @@ public class PokemonService {
                 .orElseThrow(() -> new RecursoNoEncontradoException("No existe el entrenador con id " + entrenadorId));
 
         pokemon.setFechaCaptura(LocalDate.now());
+
         entrenador.addPokemon(pokemon);              // helper del paso 2.5
+
+//        entrenador.getPokemon().add(pokemon);           // El insert falla porque entrenador_id es NOT NULL.
+
 
         return pokemonRepository.save(pokemon);
     }
