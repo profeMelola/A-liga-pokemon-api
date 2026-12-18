@@ -1,8 +1,11 @@
 package es.daw.ligapokemonapi.service;
 
+import es.daw.ligapokemonapi.dto.EntrenadorRequest;
 import es.daw.ligapokemonapi.entity.Entrenador;
+import es.daw.ligapokemonapi.exception.ConflictoException;
 import es.daw.ligapokemonapi.exception.RecursoNoEncontradoException;
 import es.daw.ligapokemonapi.repository.EntrenadorRepository;
+import es.daw.ligapokemonapi.repository.PokemonRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -14,6 +17,7 @@ import java.util.Optional;
 public class EntrenadorService {
 
     private final EntrenadorRepository entrenadorRepository;
+    private final PokemonRepository pokemonRepository;
 
     public List<Entrenador> listar() {
         return entrenadorRepository.findAll();
@@ -48,5 +52,40 @@ public class EntrenadorService {
                 .orElseThrow(() -> new RecursoNoEncontradoException("No existe el entrenador con id "+id)
                 );
     }
+
+    public Entrenador crear(Entrenador entrenador) {
+
+        // PENDIENTE!!!!
+        // Regla de negocio: verificar si existe en BD un entrenador con ese nombre
+        // Uso de excepción propia ConflictoException: Ya existe un entrenador con el nombre XXX
+        // if() .....
+
+
+        return entrenadorRepository.save(entrenador);  // como no lleva id, hace un insert
+    }
+
+    public Entrenador actualizar(Long id, EntrenadorRequest request) {
+        Entrenador entrenador = buscarPorId(id);
+        entrenador.setNombre(request.nombre().trim());
+        entrenador.setCiudad(request.ciudad().trim());
+
+        return entrenadorRepository.save(entrenador);
+
+
+
+    }
+
+    public void eliminar(Long id) {
+        Entrenador entrenador = buscarPorId(id);
+
+        // Regla de negocio: si el entrenador tiene pokemon capturador, propagar excepción ConflictoException
+        if (pokemonRepository.existsByEntrenadorId(id)){
+            throw new ConflictoException("No se puede borrar a "+entrenador.getNombre()+": todavía tiene Pokemon. Libéralos o intercámbiales antes.");
+        }
+
+        entrenadorRepository.delete(entrenador);
+    }
+
+
 
 }

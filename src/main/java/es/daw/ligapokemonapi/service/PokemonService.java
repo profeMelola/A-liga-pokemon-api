@@ -40,6 +40,8 @@ public class PokemonService {
     }
 
 
+    // -------
+    // INSERT
     public Pokemon capturar(Pokemon pokemon, Long entrenadorId) {
         Entrenador entrenador = entrenadorRepository.findById(entrenadorId)
                 .orElseThrow(() -> new RecursoNoEncontradoException("No existe el entrenador con id " + entrenadorId));
@@ -52,6 +54,22 @@ public class PokemonService {
 
 
         return pokemonRepository.save(pokemon);
+    }
+
+    // UPDATE
+    public Pokemon entrenar(Long id, String apodo, Integer nivel) {
+        Pokemon pokemon = buscarPorId(id);           // 404 si no existe (paso 5)
+        pokemon.setApodo(apodo);
+        pokemon.setNivel(nivel);
+        return pokemonRepository.save(pokemon);
+    }
+
+    // DELETE
+    public void liberar(Long id) {
+        Pokemon pokemon = buscarPorId(id);           // 404 si no existe (paso 5)
+        pokemonRepository.delete(pokemon);
+
+        //pokemonRepository.deleteById(id); // si no existe el id, no da error...
     }
 
 }

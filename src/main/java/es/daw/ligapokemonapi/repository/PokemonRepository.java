@@ -9,4 +9,7 @@ public interface PokemonRepository extends JpaRepository<Pokemon, Long> {
 
     // PENDIENTE MÉTODOS ESPECÍFICOS!!!
     public List<Pokemon> findByEntrenadorId(Long entrenadorId);
+
+    //  CONSULTAS DERIVADAS...
+    boolean existsByEntrenadorId(Long entrenadorId);
 }

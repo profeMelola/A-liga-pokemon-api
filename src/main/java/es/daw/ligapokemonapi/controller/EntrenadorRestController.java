@@ -1,5 +1,6 @@
 package es.daw.ligapokemonapi.controller;
 
+import es.daw.ligapokemonapi.dto.EntrenadorRequest;
 import es.daw.ligapokemonapi.dto.EntrenadorResponse;
 import es.daw.ligapokemonapi.dto.PokemonResponse;
 import es.daw.ligapokemonapi.entity.Entrenador;
@@ -8,14 +9,14 @@ import es.daw.ligapokemonapi.mapper.PokemonMapper;
 import es.daw.ligapokemonapi.repository.EntrenadorRepository;
 import es.daw.ligapokemonapi.service.EntrenadorService;
 import es.daw.ligapokemonapi.service.PokemonService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import java.net.URI;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -112,6 +113,40 @@ public class EntrenadorRestController {
         return ResponseEntity.ok(respuesta);
 
 
+    }
+
+    // ------- RETOS ------
+    @PostMapping
+    public ResponseEntity<EntrenadorResponse> create(@Valid @RequestBody EntrenadorRequest request) {
+
+        Entrenador entrenadorCreado = entrenadorService.crear(entrenadorMapper.toEntity(request));
+
+        URI uri = ServletUriComponentsBuilder.fromCurrentRequest()   // http://localhost:8080/api/v1/entrenador
+                .path("/{id}")                                       // .../{id}
+                .buildAndExpand(entrenadorCreado.getId())                   // .../8
+                .toUri();
+
+        //return ResponseEntity.created(uri).build(); // no devuelve JSON en el body del response
+
+        return ResponseEntity.created(uri).body(entrenadorMapper.toDto(entrenadorCreado));
+
+
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<EntrenadorResponse> update(@PathVariable("id") Long id,
+                                                     @Valid @RequestBody EntrenadorRequest request) {
+
+        Entrenador entrenadorActualizado = entrenadorService.actualizar(id,request);
+
+        return ResponseEntity.ok(entrenadorMapper.toDto(entrenadorActualizado));
+
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> eliminar(@PathVariable Long id) {
+        entrenadorService.eliminar(id);
+        return ResponseEntity.noContent().build(); //204
     }
 
 

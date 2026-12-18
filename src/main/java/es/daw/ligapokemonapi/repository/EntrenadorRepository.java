@@ -11,4 +11,9 @@ import java.util.Optional;
 public interface EntrenadorRepository extends JpaRepository<Entrenador, Long> {
 
     //List<Entrenador> findByCiudadAndNombre(String , String );
+
+    // PENDIENTE!!!! USAR CONSULTA DERIVADA PARA BUSCAR UN ENTRENADOR POR NOMBRE...
+
+    // public abstract... TOOOOODOS. No lo pongo
+    //boolean existsByXXXXXX
 }
